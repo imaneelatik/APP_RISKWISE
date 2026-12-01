@@ -1,35 +1,14 @@
-# Dependencies
-node_modules/
-
-# Build
-dist/
-dist-ssr/
-*.local
-
-# Local portable toolchain (not part of the project)
-.tools/
-
-# Editor / OS
-.vscode/*
-!.vscode/extensions.json
-.idea/
-.DS_Store
-Thumbs.db
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Secrets — never commit real keys (templates are allowed)
-.env
-.env.*
-!.env.example
-
-# Python / AI backend
-backend/.venv/
+.streamlit/secrets.toml
+.venv/
 __pycache__/
-*.py[cod]
-.pytest_cache/
-desktop.ini
+*.pyc
+backend/.env
+backend/.env.folder-backup-*/
+.tools/
+dist/
+node_modules/
 *.tsbuildinfo
+desktop.ini
+__pycache__/
+.venv/
+.streamlit/secrets.toml
