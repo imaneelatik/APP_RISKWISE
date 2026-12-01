@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-surface font-sans text-ink-900;
+  }
+
+  ::selection {
+    @apply bg-brand-600/15 text-brand-900;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-slate-200/80 bg-white shadow-card;
+  }
+
+  .label-caps {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400;
+  }
+
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500/60 focus-visible:ring-offset-2;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-slim::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-slate-300;
+  }
+}
+
+/* Recharts tweaks: keep tooltips and axes consistent with the design system. */
+.recharts-cartesian-axis-tick text {
+  fill: #94a3b8;
+  font-size: 11px;
+}
+
+.recharts-default-tooltip {
+  border: none !important;
+}
+
+/* ------------------------------------------------------------------------- */
+/*  PDF / print layout                                                       */
+/*  The "Export PDF" button calls window.print(); these rules turn the       */
+/*  report into a clean A4 document without the application chrome.          */
+/* ------------------------------------------------------------------------- */
+
+@page {
+  size: A4;
+  margin: 14mm;
+}
+
+@media print {
+  html {
+    /* Slightly denser type keeps the printed report on fewer A4 pages. */
+    font-size: 14px;
+  }
+
+  body {
+    background: #ffffff !important;
+  }
+
+  .app-root {
+    background: #ffffff !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .app-sidebar,
+  .app-topbar {
+    display: none !important;
+  }
+
+  .app-shell {
+    padding-left: 0 !important;
+  }
+
+  .app-main {
+    padding: 0 !important;
+    max-width: none !important;
+  }
+
+  .card {
+    box-shadow: none !important;
+    border-color: #d7dde8 !important;
+    break-inside: avoid;
+  }
+
+  /* Wide data tables must shrink to the A4 text width instead of scrolling,
+     otherwise the last column is clipped by the page edge. */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+
+  table th,
+  table td {
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+
+  table th.whitespace-nowrap,
+  table td.whitespace-nowrap {
+    white-space: normal !important;
+  }
+
+  .print-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-logo {
+    background: #e2e8f0 !important;
+    color: #0b1220 !important;
+    box-shadow: none !important;
+  }
+
+  a[href]:after {
+    content: '';
+  }
+}
